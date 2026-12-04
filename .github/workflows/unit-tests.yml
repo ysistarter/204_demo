@@ -1,0 +1,22 @@
+name: Python Unit Tests
+
+on:
+  push:
+    branches:
+      - '**'
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  unit-tests:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Build Docker image
+        run: docker build -t python-app .
+
+      - name: Run unit tests
+        run: docker run --rm python-app uv run python -m pytest -v
