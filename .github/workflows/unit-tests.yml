@@ -16,7 +16,7 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Build Docker image
-        run: docker build --target test -t python-app .
+        run: docker build --target test -t python-app-test .
 
       - name: Run unit tests
         run: docker run --rm python-app-test
